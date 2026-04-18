@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Resume AI — Screening & Job Match</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow">AI Resume Screening</p>
+          <h1>Match skills to roles in seconds.</h1>
+          <p class="lede">
+            Upload a PDF or DOCX resume. We extract skills with NLP, score every job in your
+            catalog, and show the top three matches with clear skill gaps.
+          </p>
+        </div>
+        <div class="hero__panel" aria-hidden="true">
+          <div class="orbit"></div>
+          <div class="grid-float"></div>
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist" aria-label="Main sections">
+        <button type="button" class="tab is-active" data-tab="screen" role="tab" aria-selected="true">
+          Candidate
+        </button>
+        <button type="button" class="tab" data-tab="admin" role="tab" aria-selected="false">
+          Admin
+        </button>
+      </nav>
+
+      <main>
+        <section id="panel-screen" class="panel is-visible" role="tabpanel">
+          <div class="card upload-card">
+            <h2>Upload resume</h2>
+            <form id="upload-form" class="upload-form">
+              <label class="field">
+                <span>Candidate name (optional)</span>
+                <input type="text" name="display_name" placeholder="e.g. Balaji" autocomplete="name" />
+              </label>
+              <label class="file-drop">
+                <input type="file" name="file" accept=".pdf,.docx" required />
+                <span class="file-drop__label">
+                  <strong>Choose PDF or DOCX</strong>
+                  <small>Max 16 MB · parsed on your server</small>
+                </span>
+              </label>
+              <button type="submit" class="btn primary" id="upload-btn">Analyze &amp; match</button>
+            </form>
+            <p id="upload-status" class="status" role="status"></p>
+          </div>
+
+          <div id="results" class="results hidden">
+            <div class="card">
+              <h2>Extracted skills</h2>
+              <div id="skill-chips" class="chips"></div>
+            </div>
+            <div class="card">
+              <h2>Top matches</h2>
+              <ol id="top-matches" class="match-list"></ol>
+            </div>
+            <div class="card gap-card">
+              <h2>Skill gaps &amp; tip</h2>
+              <ul id="missing-list" class="bullet"></ul>
+              <p id="rec-tip" class="tip"></p>
+            </div>
+          </div>
+        </section>
+
+        <section id="panel-admin" class="panel hidden" role="tabpanel" hidden>
+          <div class="admin-grid">
+            <div class="card">
+              <h2>Job roles</h2>
+              <p class="muted small">Add or edit roles and required skills (JSON array).</p>
+              <form id="job-form" class="stack">
+                <input type="hidden" id="job-id" />
+                <label class="field">
+                  <span>Title</span>
+                  <input type="text" id="job-title" required placeholder="e.g. Software Developer" />
+                </label>
+                <label class="field">
+                  <span>Description</span>
+                  <textarea id="job-desc" rows="2" placeholder="Short role summary"></textarea>
+                </label>
+                <label class="field">
+                  <span>Required skills (JSON array)</span>
+                  <textarea
+                    id="job-skills"
+                    rows="4"
+                    required
+                    placeholder='["Java","SQL","Spring"]'
+                  ></textarea>
+                </label>
+                <div class="row">
+                  <button type="submit" class="btn primary" id="job-save">Save job</button>
+                  <button type="button" class="btn ghost" id="job-reset">Clear form</button>
+                </div>
+              </form>
+              <p id="job-status" class="status"></p>
+              <div id="jobs-table-wrap" class="table-wrap">
+                <table class="data-table" id="jobs-table">
+                  <thead>
+                    <tr>
+                      <th>Title</th>
+                      <th>Skills</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <h2>Recent candidates</h2>
+              <p class="muted small">Latest uploads with best match preview.</p>
+              <div id="candidates-body" class="candidates"></div>
+              <button type="button" class="btn ghost" id="refresh-admin">Refresh</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Flask · spaCy · NLTK · scikit-learn · MySQL/SQLite</span>
+        <span class="footer__hint">API under <code>/api</code></span>
+      </footer>
+    </div>
+    <script src="/assets/app.js" defer></script>
+  </body>
+</html>
